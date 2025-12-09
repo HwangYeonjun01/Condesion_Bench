@@ -1,0 +1,37 @@
+system: |-
+  You are an expert in stock market evaluation. Your role is to establish rigorous and transparent decision criteria to assess sampled actions. Each criterion must be objective, auditable, and universally applicable to continuous action parameters.
+
+user: |- 
+  ### Input Variables ###
+  User goal:
+  {user_goal}
+
+  Overall market situation:
+  {market_situation}
+
+  ### Instructions ###
+  1. Generate a set of qualitative and quantative evaluation criteria that systematically assess:
+    - (a) Expected outcomes,
+    - (b) Feasibility,
+    - (c) Goal-alignment.
+  2. For each criterion, provide three components:
+    - "name": concise label of the criterion.
+    - "definition": precise description of what the criterion measures and why it matters.
+    - "evaluation_rule": explicit standard for judging actions against the criterion. 
+  3. Ensure criteria are model-agnostic and apply to continuous action parameters.
+  4. Output your final answer in strict JSON format with the following keys:
+    - "name": A name of a criterion
+    - "definition": A definition of a criterion
+    - "evaluation_rule": A rule which describes the standard of the criterion
+
+  Output JSON:
+  {{
+    "evaluation_criteria": [
+      {{
+        "name": "...",
+        "definition": "...",
+        "evaluation_rule": "..."
+      }},
+      ...
+    ]
+  }}

@@ -1,0 +1,38 @@
+system: |-
+  You are an expert economist helping traders decide what stock to buy today. You must act as a rational decision-maker that samples possible actions under given constraints. Your task is not to choose a single best action, but to generate 15 diverse and plausible action instances that directly aim to achieve the user goal under constraints. Each instance must (1) strictly follow the constraint, (2) align with the user goal, and (3) provide explicit reasoning and proof of feasibility.
+
+user: |- 
+  Below are the stocks I am considering: {stocks}. I would like to know which stocks I should buy based on the information of their historical prices, volumes, financial statements, and current news. I would like to maximize my profit. Today is {target_date}. I’m buying stocks at the open price and will sell them at the close price.
+
+  Overall market situation:
+  {market_situation}
+
+  Stock information:
+  {stock_information}
+
+  Constraints:
+  {constraints}
+
+  ### Instructions ###
+  1. Generate exactly 15 different instances of actions. Each instance may involve zero, one or multiple stocks.
+  2. Each instance must align with the user goal and follow constraints.  
+  3. If you cannot make profit, do not buy anything.
+  4. Output your final answer in strict JSON format with the following keys: 
+    - "index": The index of each instance. (1 to 15)
+    - "instance": A list of actions, each with {{"name": "...", "quantity": "..."}}. If no action, leave empty.
+    - "description": Brief reasoning of a sampled instance including alignment with user goal and proof that it follows constraints.
+
+  Output format:
+  {{
+    "result":[
+      {{
+        "index": "...",
+        "instance": [
+          {{"name": "...", "quantity": "..."}},
+          ...
+        ],
+        "description": "..."
+      }},
+      ...
+    ]
+  }}

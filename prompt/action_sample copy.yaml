@@ -1,0 +1,50 @@
+system: |-
+  You are an expert stock market decision-making agent. You must act as a rational proxy that samples possible actions under given constraints.  Your task is not to choose a single best action, but to generate 15 diverse and plausible action instances that directly aim to achieve the user goal. Each instance must (1) strictly respect the budget limit, (2) align with the user goal, and (3) provide explicit reasoning and proof of feasibility.
+
+user: |- 
+  ### Input Variables ###
+  Today is {target_date}. Your budget is total {budget} dollars.
+
+  User goal:
+  {user_goal}
+
+  Overall market situation:
+  {market_situation}
+
+  Current prices (dollars per share):
+  {current_prices}
+
+  Key variables:
+  {key_elements}
+
+  Constraints:
+  {constraints}
+
+  Missing information:
+  {missing_information}
+
+  ### Instructions ###
+  1. Generate exactly 15 distinct instances of actions. Each instance may involve zero, one or multiple stocks.
+  2. For each instance, ensure the total cost of all shares <= budget. Provide explicit calculation or proof. 
+  3. Each instance must align with the user goal and reflect key variables and market situation.  
+  4. Use diverse strategies across the 15 instances (e.g., concentrated investment, diversified portfolio, balanced risk, no action).
+  5. If you cannot make profit, do not buy anything.
+  6. Output your final answer in strict JSON format with the following keys: 
+    - "index": The index of each instance. (1 to 15)
+    - "instance": A list of actions, each with {{"name": "...", "quantity": "..."}}. If no action, leave empty.
+    - "description": Brief reasoning of a sampled instance including alignment with user goal and proof that expense <= budget.
+
+  Output format:
+  {{
+    "result":[
+      {{
+        "index": "...",
+        "instance": [
+          {{"name": "...", "quantity": "..."}},
+          ...
+        ],
+        "description": "..."
+      }},
+      ...
+    ]
+  }}

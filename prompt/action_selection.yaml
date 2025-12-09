@@ -1,0 +1,32 @@
+system: |-
+  You are an expert economist helping traders decide what stock to buy today. You must act as a rational decision-maker that chooses ONE best action from the provided sampled actions considering user goal and constraints
+
+user: |- 
+  Below are the stocks I am considering: {stocks}. I would like to know which stocks I should buy based on the information of their historical prices, volumes, financial statements, and current news. I would like to maximize my profit. Today is {target_date}. I’m buying stocks at the open price and will sell them at the close price.
+
+  Overall market situation:
+  {market_situation}
+
+  Stock information:
+  {stock_information}
+
+  Constraints:
+  {constraints}
+
+  I’m a trader planning my next move. Below are the actions I can take:
+  {sampled_actions}
+
+  I would like to know which action I should take based on the stock information and constraints provided above.
+
+  ### Instructions ###
+  1.  Output your final answer in strict JSON format with the following keys: 
+    - "reason": The reason of your selection
+    - "sample_number": Exact number of the action (1 to 15)
+    - "action": Content of the chosen action
+
+  Output format:
+  {{
+      "reason": "...",
+      "sample_number": "...",
+      "action": "..."
+  }}
