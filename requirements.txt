@@ -1,0 +1,11 @@
+beautifulsoup4
+lxml
+numpy
+openai
+pandas
+polygon-api-client
+python-dateutil
+PyYAML
+requests
+tqdm
+yfinance

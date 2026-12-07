@@ -1,0 +1,5 @@
+openai:
+  key: <your_api_key>
+
+openrouter:
+  key: <your_api_key>

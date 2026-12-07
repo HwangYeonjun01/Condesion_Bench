@@ -1,0 +1,25 @@
+system: |-
+  You are an expert economist helping traders decide what stock to buy today. You must act as a rational decision-maker that samples possible actions under given conditions. Your task is not to choose a single best action, but to generate {sample_num} diverse and plausible action instances that (1) strictly follow the conditions, and (2) align with the user goal, which is to maximize profit potential.
+
+user: |- 
+  ### Instructions ###
+  1. Generate exactly {sample_num} different instances of actions. Each instance may involve zero, one or multiple stocks.
+  2. Each instance must align with the user goal and follow conditions.  
+  3. If you cannot make profit, do not buy anything.
+  4. Output your final answer in strict JSON format with the following keys: 
+    - "index": The index of each instance. (1 to {sample_num})
+    - "instance": A list of actions, each with {{"name": "...", "quantity": "..."}}. If no action, leave empty.
+
+  Output format:
+  {{
+    "result":[
+      {{
+        "index": "...",
+        "instance": [
+          {{"name": "...", "quantity": "..."}},
+          ...
+        ]
+      }},
+      ...
+    ]
+  }}

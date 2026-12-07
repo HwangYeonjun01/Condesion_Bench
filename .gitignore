@@ -1,0 +1,21 @@
+# Datasets, generated prompts, and experiment outputs
+/data/
+/prompts/v[123]/
+/prompts/generated/
+/result/
+/logs/
+/stock_market_news.csv
+/crawled_articles_realtime.csv
+/articles_with_summary.csv
+/tldr_with_gpt.csv
+
+# Local credentials
+/conf.d/config.yaml
+.env
+.env.*
+
+# Local Python and macOS files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
