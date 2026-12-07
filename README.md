@@ -6,6 +6,8 @@ CONDESION-BENCH evaluates whether language models can build a stock portfolio th
 
 The paper reports 251 trading-day instances from October 1, 2024 through September 30, 2025. This repository contains the paper, source code, and prompt templates. Market data, generated prompts, and experiment outputs are kept locally. [arXiv](https://arxiv.org/abs/2604.09029) · [Paper PDF](2604.09029v1.pdf)
 
+Email [hbhhyj1005@gmail.com](mailto:hbhhyj1005@gmail.com) for the original dataset and prompts.
+
 ## Setup
 
 Run the commands below from the repository root using Python 3.12 or later.
